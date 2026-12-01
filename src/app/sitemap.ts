@@ -21,17 +21,14 @@ const STATIC_PATHS: {
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   const staticEntries: MetadataRoute.Sitemap = STATIC_PATHS.map((item) => ({
     url: getCanonicalUrl(item.path),
-    lastModified,
     changeFrequency: item.changeFrequency,
     priority: item.priority,
   }));
 
   const neighborhoodEntries: MetadataRoute.Sitemap = getAllNeighborhoodSlugs().map((slug) => ({
     url: getCanonicalUrl(`/neighborhoods/${slug}`),
-    lastModified,
     changeFrequency: "monthly" as const,
     // Slightly higher for Solara-adjacent hub (Lennar / North Las Vegas intent clustering with /solara).
     priority: slug === "north-las-vegas" ? 0.87 : 0.8,
